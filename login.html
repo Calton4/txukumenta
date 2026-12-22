@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txukumeta — Acesso</title>
+<link rel="icon" type="image/png" href="txlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<main class="publico">
+    <form class="cartao-acesso" id="form-acesso" autocomplete="on">
+
+        <div class="acesso-logo">
+            <img src="txlogo.png" alt="Txukumeta">
+            <p class="sub">Sistema de Gestão de Resíduos Sólidos — Maxixe</p>
+        </div>
+
+        <div style="text-align:center">
+            <span class="selo" id="selo-admin"></span>
+        </div>
+
+        <div class="msg-erro" id="msg-erro" hidden></div>
+
+        <div class="campo-grupo">
+            <label for="inp-user">Utilizador</label>
+            <div class="campo-wrap">
+                <span class="campo-icone" id="ic-user"></span>
+                <input type="text" id="inp-user" name="username" placeholder="admin" autocomplete="username" required>
+            </div>
+        </div>
+
+        <div class="campo-grupo">
+            <label for="inp-senha">Senha</label>
+            <div class="campo-wrap">
+                <span class="campo-icone" id="ic-lock"></span>
+                <input type="password" id="inp-senha" name="password" placeholder="••••••••" autocomplete="current-password" required>
+                <button class="btn-olho" type="button" id="btn-olho" aria-label="Mostrar ou esconder a senha"></button>
+            </div>
+        </div>
+
+        <button class="btn-entrar" type="submit" id="btn-entrar"></button>
+
+        <p class="nota-rodape">
+            <a href="index.html">‹ Voltar à apresentação</a><br>
+            Txukumeta &copy; 2026 — Moçambique
+        </p>
+    </form>
+</main>
+
+<script type="module" src="js/login.js"></script>
+
+<!-- Aviso caso o SDK do Firebase não chegue a carregar -->
+<script>
+window.addEventListener("load", () => setTimeout(() => {
+    if (window.__acessoArrancou) return;
+    const erro = document.getElementById("msg-erro");
+    if (!erro) return;
+    erro.textContent = "Não foi possível carregar o Firebase. Verifique a ligação à internet e recarregue a página.";
+    erro.hidden = false;
+}, 9000));
+</script>
+</body>
+</html>

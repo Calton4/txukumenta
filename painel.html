@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Txukumeta — Painel de Administração</title>
+<link rel="icon" type="image/png" href="txlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="painel">
+
+    <!-- ===================== BARRA LATERAL ===================== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-logo">
+            <div class="sb-icon" id="sb-icon"></div>
+            <h1>Txukumeta</h1>
+            <p>Gestão de Resíduos — Maxixe</p>
+        </div>
+
+        <nav id="nav"><!-- preenchido por js/painel.js --></nav>
+
+        <div class="sb-foot">
+            <div class="admin-pill">
+                <div class="av" id="sb-av">A</div>
+                <div class="admin-pill-info">
+                    <strong id="sb-nome">Administrador</strong>
+                    <span><span class="online-dot"></span>sessão activa</span>
+                </div>
+                <button class="btn-logout" id="btn-sair" title="Terminar sessão" aria-label="Terminar sessão"></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================== ÁREA PRINCIPAL ===================== -->
+    <div class="main">
+        <header class="topbar">
+            <button class="btn-menu" id="btn-menu" aria-label="Abrir menu"></button>
+            <div class="topbar-l">
+                <h2 id="pg-title">Painel de Controlo</h2>
+                <p id="pg-sub">Visão geral do sistema em tempo real</p>
+            </div>
+            <button class="btn-add" id="btn-add" hidden></button>
+        </header>
+
+        <div class="content" id="conteudo">
+            <div class="loading"><div class="spin spin-vd"></div>A ligar ao Firebase...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== JANELA MODAL PARTILHADA ===================== -->
+<div class="ov" id="ov-form">
+    <div class="modal">
+        <div class="mhd">
+            <div class="mt" id="mf-title">—</div>
+            <button class="mc" id="mf-close" aria-label="Fechar"></button>
+        </div>
+        <div class="mbody" id="mf-body"></div>
+        <div class="mfoot" id="mf-foot"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/painel.js"></script>
+
+<!-- Se o SDK do Firebase não carregar (internet em baixo, por exemplo),
+     o painel ficaria em branco: este aviso explica o que se passa. -->
+<script>
+window.addEventListener("load", () => setTimeout(() => {
+    if (window.__painelArrancou) return;
+    const alvo = document.getElementById("conteudo");
+    if (alvo) alvo.innerHTML =
+        '<div class="erro-ligacao"><strong>Não foi possível carregar o painel.</strong>' +
+        'O Firebase é carregado da internet — verifique a ligação e recarregue a página. ' +
+        'Se o problema continuar, abra a consola do navegador (F12) e veja a secção 7 do LEIA-ME.md.</div>';
+}, 9000));
+</script>
+</body>
+</html>
